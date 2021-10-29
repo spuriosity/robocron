@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+service Robocron {
+    rpc StartProcess(ProcessRequest) returns (Response) {}
+    rpc SendMessage(MessageRequest) returns (Response) {}
+}
+
+message AdditionalData {
+    string part1 = 1;
+    string part2 = 2;
+    int32 part3 = 3;
+}
+
+message ProcessRequest {
+    string process_name = 1;
+    AdditionalData additional_data = 2;
+}
+
+message MessageRequest {
+    string message_title = 1;
+    string message_content = 2;
+    AdditionalData additional_data = 3;
+}
+
+message Response {
+    int32 exit_code = 1;
+    string message = 2;
+}
